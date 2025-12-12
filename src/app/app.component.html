@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Netflix Data</h1>
+
+  <div *ngIf="errorMessage" style="color: red; background: #fee; padding: 10px; border: 1px solid red;">
+    <strong>Error:</strong> {{ errorMessage }}
+    <p>Check if your Python server is running!</p>
+  </div>
+
+  <div *ngIf="netflixData.length === 0 && !errorMessage">
+    <p>Waiting for data...</p>
+  </div>
+
+  <table *ngIf="netflixData.length > 0">
+    <thead>
+      <tr>
+        <th *ngFor="let header of headers">{{ header }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of netflixData">
+        <td *ngFor="let header of headers">{{ row[header] }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
